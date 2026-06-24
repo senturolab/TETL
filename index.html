@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #FFFFFF; color: #121218; -webkit-font-smoothing: antialiased; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float1 { 0%, 100% { transform: translate(0px, 0px) scale(1); } 33% { transform: translate(220px, 140px) scale(1.15); } 66% { transform: translate(80px, 260px) scale(0.95); } }
+    @keyframes float2 { 0%, 100% { transform: translate(0px, 0px) scale(1); } 33% { transform: translate(-200px, 120px) scale(1.1); } 66% { transform: translate(-120px, -80px) scale(1.2); } }
+    @keyframes float3 { 0%, 100% { transform: translate(0px, 0px) scale(1); } 50% { transform: translate(160px, -160px) scale(1.18); } }
+
+  </style>
+</helmet>
+
+<div id="page-bg" style="min-height: 100vh; display: flex; flex-direction: column; background: #FFFFFF; position: relative; overflow: hidden;">
+
+  <!-- Animated gradient orbs -->
+  <div style="position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;">
+    <div id="orb1" style="position: absolute; top: -180px; left: -120px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(130,72,225,0.30) 0%, rgba(130,72,225,0) 70%); filter: blur(40px);"></div>
+    <div id="orb2" style="position: absolute; top: 80px; right: -200px; width: 540px; height: 540px; border-radius: 50%; background: radial-gradient(circle, rgba(168,120,240,0.26) 0%, rgba(168,120,240,0) 70%); filter: blur(40px);"></div>
+    <div id="orb3" style="position: absolute; top: 640px; left: 28%; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(196,168,240,0.24) 0%, rgba(196,168,240,0) 70%); filter: blur(40px);"></div>
+  </div>
+
+  <!-- Header -->
+  <header style="background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); border-bottom: 1px solid #E4E4E8; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1;">
+    <a href="https://www.senturo.com/solutions/k-12-education" target="_blank" rel="noopener noreferrer" style="display: block; line-height: 0;">
+      <img src="logo-full.svg" alt="Senturo" style="height: 28px; display: block;">
+    </a>
+    <div style="display: flex; align-items: center; gap: 24px;">
+      <div style="display: flex; align-items: center; gap: 14px; font-size: 0.8125rem;">
+        <span style="font-weight: 700; color: #121218; letter-spacing: -0.01em;">Björn Hall</span>
+        <span style="color: #D4D4DA;">·</span>
+        <a id="contact-email" href="#" style="color: #5E5E6A; text-decoration: none; font-weight: 500;" style-hover="color: #8248E1;"></a>
+        <span style="color: #D4D4DA;">·</span>
+        <a href="tel:+13072182357" style="color: #5E5E6A; text-decoration: none; font-weight: 500;" style-hover="color: #8248E1;">+1 (307) 218-2357</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; background: #121218; padding: 6px 14px; border-radius: 6px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8248E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.07em; color: #FFFFFF; text-transform: uppercase;">TETL · Jun 24, 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section style="background: transparent; padding: 72px 32px 64px; text-align: center; animation: fadeUp 0.5s ease both; position: relative; z-index: 1;">
+
+    <!-- Booth callout — prominent -->
+    <div style="display: inline-flex; align-items: center; gap: 10px; background: #8248E1; border-radius: 100px; padding: 10px 24px; margin-bottom: 36px; box-shadow: 0 4px 20px rgba(130,72,225,0.25);">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+      <span style="font-size: 0.875rem; font-weight: 700; color: #FFFFFF; letter-spacing: 0.03em;">Come find us @ Booth #619</span>
+    </div>
+
+    <h1 style="font-size: clamp(2.25rem, 6vw, 3.75rem); font-weight: 800; color: #121218; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; text-wrap: balance;">Keeping 1:1 Alive</h1>
+
+    <p style="font-size: 1rem; color: #5E5E6A; font-weight: 500; margin-bottom: 12px; letter-spacing: -0.01em;">Senturo's TETL talk — June 24, 2026</p>
+    <p style="font-size: 0.9375rem; color: #848490; max-width: 520px; margin: 0 auto 44px; line-height: 1.65;">Resources from Senturo's TETL 2026 session on reducing recoverable device attrition, cutting IT burden, and making every tech dollar go further.</p>
+
+    <a href="https://meetings.senturo.com/meetings/bjornh/senturo-call" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; background: #8248E1; color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 600; text-decoration: none; padding: 15px 30px; border-radius: 8px; transition: background 140ms ease; letter-spacing: -0.01em; box-shadow: 0 4px 16px rgba(130,72,225,0.3);" style-hover="background: #6B38C8;">
+      Book a follow-up call
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </a>
+  </section>
+
+  <!-- Resources -->
+  <main style="flex: 1; padding: 48px 32px 64px; max-width: 880px; margin: 0 auto; width: 100%; position: relative; z-index: 1;">
+    <h2 style="font-size: 2rem; font-weight: 800; color: #121218; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 6px;">Session resources</h2>
+    <p style="font-size: 0.9375rem; color: #848490; margin-bottom: 32px;">Download the presentation and one-pagers from the TETL session.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+
+      <!-- Card 1: Complete TETL presentation (highlighted main asset) -->
+      <a href="https://drive.google.com/file/d/1l6LmQNPmkRYVy1cZnY7DWqtTUTq-B1QO/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="grid-column: 1 / -1; text-decoration: none; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #C4A8F0; border-radius: 12px; padding: 32px; transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease; box-shadow: 0 0 0 3px rgba(130,72,225,0.08), 0 8px 32px rgba(130,72,225,0.18);" style-hover="box-shadow: 0 0 0 3px rgba(130,72,225,0.14), 0 12px 40px rgba(130,72,225,0.28); transform: translateY(-2px); border-color: #8248E1;">
+        <div style="width: 48px; height: 48px; border-radius: 10px; background: #F5F0FD; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; flex-shrink: 0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8248E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <path d="M8 21h8"></path>
+            <path d="M12 17v4"></path>
+          </svg>
+        </div>
+        <div style="flex: 1;">
+          <p style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8248E1; margin-bottom: 8px;">Presentation</p>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: #121218; letter-spacing: -0.02em; margin-bottom: 10px; line-height: 1.3;">Complete TETL presentation</h2>
+          <p style="font-size: 0.875rem; color: #5E5E6A; line-height: 1.65; margin-bottom: 28px;">The full session deck, including the device attrition framework, four recovery levers, district proof points, privacy model, and checklist.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; color: #8248E1; font-size: 0.875rem; font-weight: 600;">
+          Download slides
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </div>
+      </a>
+
+      <!-- Card 3: Senturo for K-12 -->
+      <a href="https://drive.google.com/file/d/15bdq44Tuqb0nkUKihgwkYNqfQGjy3hj_/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E4E4E8; border-radius: 12px; padding: 32px; transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease;" style-hover="box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); border-color: #D0BCF5;">
+        <div style="width: 48px; height: 48px; border-radius: 10px; background: #F5F0FD; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; flex-shrink: 0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8248E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </div>
+        <div style="flex: 1;">
+          <p style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8248E1; margin-bottom: 8px;">One-pager</p>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: #121218; letter-spacing: -0.02em; margin-bottom: 10px; line-height: 1.3;">Senturo for K–12</h2>
+          <p style="font-size: 0.875rem; color: #5E5E6A; line-height: 1.65; margin-bottom: 28px;">A quick overview of how Senturo helps districts locate, recover, and re-provision devices across Chromebooks, iPads, Macs, and Windows devices.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; color: #8248E1; font-size: 0.875rem; font-weight: 600;">
+          View PDF
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </div>
+      </a>
+
+      <!-- Card 4: Student safety -->
+      <a href="https://drive.google.com/file/d/1imPDD2hb3Ndor9i04RFoCeOVuYtlisjw/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E4E4E8; border-radius: 12px; padding: 32px; transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease;" style-hover="box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); border-color: #D0BCF5;">
+        <div style="width: 48px; height: 48px; border-radius: 10px; background: #F5F0FD; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; flex-shrink: 0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8248E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+          </svg>
+        </div>
+        <div style="flex: 1;">
+          <p style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8248E1; margin-bottom: 8px;">Student safety</p>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: #121218; letter-spacing: -0.02em; margin-bottom: 10px; line-height: 1.3;">When the device is the lead</h2>
+          <p style="font-size: 0.875rem; color: #5E5E6A; line-height: 1.65; margin-bottom: 28px;">How Senturo supports district-controlled, privacy-conscious urgent response workflows when a student safety or missing-device incident is declared.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; color: #8248E1; font-size: 0.875rem; font-weight: 600;">
+          View PDF
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- Self-guided tour -->
+  <section style="max-width: 880px; margin: 0 auto; padding: 0 32px 72px; width: 100%; position: relative; z-index: 1;">
+    <div style="border-top: 1px solid #E4E4E8; padding-top: 48px;">
+      <p style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A8A8AE; margin-bottom: 10px;">Interactive demo</p>
+      <h2 style="font-size: 2rem; font-weight: 800; color: #121218; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 6px;">Take a self-guided tour of Senturo</h2>
+      <p style="font-size: 0.9375rem; color: #848490; max-width: 620px; margin-bottom: 28px; line-height: 1.6;">Explore how Senturo helps districts flag at-risk devices, locate missing assets, and move from "missing" to recovered — before devices become replacement requests.</p>
+      <div style="border-radius: 12px; overflow: hidden; border: 1px solid #E4E4E8; box-shadow: 0 4px 24px rgba(0,0,0,0.07); position: relative; padding-bottom: calc(50.92592592592593% + 47px); height: 0;">
+        <iframe id="zklvlddfjr" src="https://app.guideflow.com/embed/zklvlddfjr" width="100%" height="100%" style="overflow:hidden;position:absolute;border:none;top:0;left:0;" scrolling="no" allow="clipboard-read; clipboard-write" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen="true" allowtransparency="true"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="border-top: 1px solid #E4E4E8; padding: 20px 32px; display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); position: relative; z-index: 1;">
+    <img src="logo-icon.svg" alt="" style="height: 16px; opacity: 0.5; display: block;">
+    <span style="font-size: 0.8125rem; color: #A8A8AE;">senturo.com &nbsp;·&nbsp; Booth #619 &nbsp;·&nbsp; TETL June 24, 2026</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    // Build email link at runtime so Cloudflare's email-protection doesn't obfuscate it
+    const emailEl = document.getElementById('contact-email');
+    if (emailEl) {
+      const user = 'bjornh', domain = 'senturo.com';
+      emailEl.textContent = user + '@' + domain;
+      emailEl.setAttribute('href', 'mailto:' + user + '@' + domain);
+    }
+    const opts = { duration: 24000, iterations: Infinity, easing: 'ease-in-out', composite: 'replace' };
+    const anim = (id, kf, dur) => {
+      const el = document.getElementById(id);
+      if (el && el.animate) el.animate(kf, { ...opts, duration: dur });
+    };
+    anim('orb1', [
+      { transform: 'translate(0px, 0px) scale(1)' },
+      { transform: 'translate(220px, 140px) scale(1.15)' },
+      { transform: 'translate(80px, 260px) scale(0.95)' },
+      { transform: 'translate(0px, 0px) scale(1)' }
+    ], 24000);
+    anim('orb2', [
+      { transform: 'translate(0px, 0px) scale(1)' },
+      { transform: 'translate(-200px, 120px) scale(1.1)' },
+      { transform: 'translate(-120px, -80px) scale(1.2)' },
+      { transform: 'translate(0px, 0px) scale(1)' }
+    ], 28000);
+    anim('orb3', [
+      { transform: 'translate(0px, 0px) scale(1)' },
+      { transform: 'translate(160px, -160px) scale(1.18)' },
+      { transform: 'translate(0px, 0px) scale(1)' }
+    ], 26000);
+  }
+}
+</script>
+</body>
+</html>
